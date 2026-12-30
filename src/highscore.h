@@ -14,22 +14,14 @@ typedef struct {
     uint8_t lost;
 } HighScoreEntry;
 
-// Globals
+extern HighScoreEntry high_scores[MAX_HIGH_SCORES];
 extern HighScoreEntry todays_best; // Track session best separately
 
-// Core Functions
-void init_high_scores(void);
-bool load_high_scores(void);
-void save_high_scores(void);
+extern void load_high_scores(void);
 
-// Logic
-bool is_new_high_score(uint8_t saved, uint8_t lost);
-bool is_new_todays_best(uint8_t saved, uint8_t lost);
-void update_todays_best(uint8_t saved, uint8_t lost, const char* name);
-void insert_high_score(uint8_t saved, uint8_t lost, const char* name);
-
-// Rendering & Input
-void draw_high_score_screen(void);
-void enter_initials(uint8_t saved, uint8_t lost);
+// Is it one for the hall of fame, or today's best?
+extern bool is_score_worthy(uint8_t saved, uint8_t lost);
+// Puts it in either or both, and saves the hall of fame
+extern void add_score(uint8_t saved, uint8_t lost, const char *name);
 
 #endif

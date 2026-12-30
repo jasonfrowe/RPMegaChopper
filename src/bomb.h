@@ -12,6 +12,7 @@
 #define TARGET_Y_GROUND   (GROUND_Y_SUB + (16 << SUBPIXEL_BITS))
 #define TARGET_Y_TANKS    (GROUND_Y_SUB + (32 << SUBPIXEL_BITS))
 
+extern bool bomb_active;
 extern void update_bomb(void);
 
 #endif // BOMB_H

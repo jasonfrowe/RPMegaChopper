@@ -1,6 +1,5 @@
 #include <rp6502.h>
 #include "xram.h"
-#include <stdio.h>
 #include <stdint.h>
 #include <stdbool.h>
 #include <stdlib.h>

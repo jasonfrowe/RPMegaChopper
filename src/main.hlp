@@ -1,14 +1,15 @@
 #!RP6502
 # Mega Chopper
-# 
+#
 # OBJECTIVE: Rescue 64 hostages from 4 base camps.
-# 
+#
 # CONTROLS:
-# D-Pad/Arrows: Control your Chopper 
+# D-Pad/Stick/Arrows: Control your Chopper
 #   Up: Climb  Down: Dive
-#   Left/Right: Foward/Back
-# 
+#   Left/Right: Forward/Back
+# Start/ENTER: Pause, and from there quit
+#
 # WEAPONS:
 # A Button/SPACE: Fire Gun / Drop bomb
-# X Button/L-SHIFT: Rotate chopper
-# 
+# X Button/C: Rotate chopper
+#

@@ -102,6 +102,13 @@
 
 #define SPRITE_DATA_END        (MINICHOPPER_DATA + MINICHOPPER_DATA_SIZE) // End of used data area
 
+// The title's logo borrows the place of the hostages (menus.c). Made by tools/gen_logo.py.
+#define LOGO_DATA               HOSTAGES_DATA
+#define LOGO_WIDTH              256
+#define LOGO_HEIGHT             40
+#define LOGO_Y                  4
+#define LOGO_SIZE               (LOGO_WIDTH / 2 * LOGO_HEIGHT) // 5120 bytes: HOSTAGES_DATA_SIZE
+
 // Helper macros for navigating the Chopper frames
 // Each frame consists of a LEFT sprite and a RIGHT sprite
 #define SPRITE_SIZE_16x16       512   // Bytes (0x200)
@@ -122,7 +129,10 @@ extern unsigned FLAGS_CONFIG;      // Flags Sprite Configuration
 extern unsigned BULLET_CONFIG;     // Bullet Sprite Configuration
 extern unsigned HOSTAGE_CONFIG;   // Hostage Sprite Configuration
 extern unsigned TEXT_CONFIG;      // Text Plane Configuration
+extern unsigned TEXT_PALETTE;     // Text Palette
 extern unsigned text_message_addr; // Text message address
+extern unsigned LOGO_CONFIG;      // Logo Configuration (title screen)
+extern unsigned LOGO_PALETTE;     // Logo Palette
 extern unsigned EXPLOSION_LEFT_CONFIG; // Explosion Sprite Configuration
 extern unsigned EXPLOSION_RIGHT_CONFIG;// Explosion Sprite Configuration
 extern unsigned SMALL_EXPLOSION_CONFIG; // Small Explosion Sprite Configuration
@@ -142,7 +152,7 @@ extern unsigned MINICHOPPER_CONFIG; // Mini Chopper Sprite Configuration
 // -------------------------------------------------------------------------
 // Configuration data for the ground background
 extern unsigned GROUND_MAP_START; // Ground Background Configuration
-#define GROUND_MAP_SIZE            0x0258  // 600 bytes
+#define GROUND_MAP_SIZE            (20 * 15) // a byte for each tile
 extern unsigned GROUND_MAP_END;
 
 // PALETTE DATA

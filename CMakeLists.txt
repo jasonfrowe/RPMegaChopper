@@ -33,7 +33,7 @@ rp6502_executable(RPMegaChopper
 rp6502_web(RPMegaChopper)
 
 # For size, at link time too: with LTO that is where the code is generated.
-target_compile_options(RPMegaChopper PRIVATE -Os)
+target_compile_options(RPMegaChopper PRIVATE -Os -Wno-c23-extensions)
 target_link_options(RPMegaChopper PRIVATE -Os)
 target_sources(RPMegaChopper PRIVATE
     src/main.c
@@ -57,5 +57,9 @@ target_sources(RPMegaChopper PRIVATE
     src/sound.c
     src/music.c
     src/highscore.c
+    src/menus.c
     src/boom.c
 )
+
+# menus.c embeds the logo
+set_source_files_properties(src/menus.c PROPERTIES OBJECT_DEPENDS ${CMAKE_CURRENT_LIST_DIR}/images/Logo.bin)

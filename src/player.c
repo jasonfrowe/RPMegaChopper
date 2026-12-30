@@ -1,6 +1,5 @@
 #include <rp6502.h>
 #include "xram.h"
-#include <stdio.h>
 #include <stdint.h>
 #include <stdbool.h>
 #include <stdlib.h>
@@ -192,7 +191,7 @@ void update_chopper_state(void) {
             }
         }
         } 
-        else {
+        else if (!is_title_screen) { // There the directions are the menu's
             // --- REAL PLAYER INPUT ---
             input_left = is_action_pressed(0, ACTION_ROTATE_LEFT);
             input_right = is_action_pressed(0, ACTION_ROTATE_RIGHT);

@@ -78,3 +78,10 @@ void update_small_explosions(void) {
         }
     }
 }
+
+void reset_small_explosions(void) {
+    for (int i = 0; i < MAX_EXPLOSIONS; i++) {
+        small_explosions[i].active = false;
+        xram0_struct_set(SMALL_EXPLOSION_CONFIG + (i * sizeof(mode4_sprite_t)), mode4_sprite_t, y_pos_px, -8);
+    }
+}

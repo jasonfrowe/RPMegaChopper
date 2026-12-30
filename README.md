@@ -43,11 +43,16 @@ Command your chopper through scrolling deserts and hostile airspace. Your missio
 **Inspired by the Atari 7800 classic** – featuring tight controls, non-stop action, and that distinct floaty chopper momentum that separates the aces from the rookies.
 
 ## 🕹️ **Controls: Simple & Deadly**
-| Action          | Button/Control                  |
-|-----------------|---------------------------------|
-| **Fire**        | Button 1 – **Bullets** (when facing side), **Bombs** (when facing screen)! |
-| **Rotate**      | Button 2 – Tap to face left, forward (hover), or right. |
-| **Fly**         | Joystick/D-pad – Up/down for altitude, left/right to bank and scroll. |
+| Action     | Gamepad           | Keyboard       |
+|------------|-------------------|----------------|
+| **Fly**    | Stick or D-pad    | Arrows         |
+| **Fire**   | A – **bullets** when facing the side, **bombs** when facing the screen | Space |
+| **Rotate** | X – left, forward (hover), right | C |
+| **Pause**  | Start             | Enter or Esc   |
+
+The menus work with either: up and down, then Fire or Start. **Pause** has *Resume*, *End mission* and *Quit game*; the title screen has *Quit* too.
+
+The line at the top of the screen is the radar: your chopper, home (green) and the four camps. Red is locked, yellow has hostages waiting, and dim is empty.
 
 **Pro Tip**: Hover forward-facing over tanks to drop **tank busting bombs**. The altitude determines if you hit the tank or the ground!
 
@@ -57,6 +62,7 @@ Command your chopper through scrolling deserts and hostile airspace. Your missio
 - **Smart AI**: Enemies respawn, flank, and react to your position.
 - **Dynamic World**: Parallax scrolling clouds and infinite terrain.
 - **Canadian Flair**: Developed in the True North. Hero text: *"Sorry 'bout the mess!"*
+- **Couch Friendly**: Everything, quitting too, works from the gamepad.
 - **Tiny Footprint**: Runs buttery-smooth on your [Picocomputer 6502](https://picocomputer.github.io/).
 
 ## 🛠️ **Build & Play**

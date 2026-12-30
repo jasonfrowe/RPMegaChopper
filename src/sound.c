@@ -2,7 +2,6 @@
 #include "constants.h"
 #include <rp6502.h>
 #include <stdint.h>
-#include <stdio.h>
 
 // ============================================================================
 // MODULE STATE
@@ -215,4 +214,16 @@ void update_chopper_sound(uint16_t velocity_mag) {
 
 void stop_chopper_sound(void) {
     stop_sound(ENG_CHAN);
+}
+
+void sfx_menu_move(void) {
+    play_sound(SFX_TYPE_PLAYER_FIRE, 660, PSG_WAVE_TRIANGLE, 0, 2, 2, 4);
+}
+
+void sfx_menu_choose(void) {
+    play_sound(SFX_TYPE_PLAYER_FIRE, 990, PSG_WAVE_TRIANGLE, 0, 4, 4, 3);
+}
+
+void stop_all_sound(void) {
+    init_psg(); // It clears all the channels
 }

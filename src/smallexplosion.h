@@ -9,4 +9,6 @@
 extern void spawn_small_explosion(int32_t wx, int16_t wy);
 extern void update_small_explosions(void);
 
+extern void reset_small_explosions(void);
+
 #endif // SMALLEXPLOSION_H

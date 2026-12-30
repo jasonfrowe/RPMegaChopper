@@ -69,3 +69,9 @@ void update_explosion(void) {
     xram0_struct_set(EXPLOSION_RIGHT_CONFIG, mode4_sprite_t, y_pos_px, exp_y >> SUBPIXEL_BITS);
     xram0_struct_set(EXPLOSION_RIGHT_CONFIG, mode4_sprite_t, xram_sprite_ptr, (base_ptr + 512));
 }
+
+void reset_explosion(void) {
+    exp_active = false;
+    xram0_struct_set(EXPLOSION_LEFT_CONFIG, mode4_sprite_t, y_pos_px, -32);
+    xram0_struct_set(EXPLOSION_RIGHT_CONFIG, mode4_sprite_t, y_pos_px, -32);
+}

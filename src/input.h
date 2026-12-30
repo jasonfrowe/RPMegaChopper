@@ -55,6 +55,22 @@ typedef struct {
 #define GP_FIELD_BTN0    2  // Face Buttons (A,B,X,Y)
 #define GP_FIELD_BTN1    3  // Triggers/Select/Start
 
+// For the menus: what has gone down since the last frame. The directions repeat when they're held.
+enum {
+    PRESS_UP    = 0x01,
+    PRESS_DOWN  = 0x02,
+    PRESS_LEFT  = 0x04,
+    PRESS_RIGHT = 0x08,
+    PRESS_FIRE  = 0x10,
+    PRESS_BACK  = 0x20,
+    PRESS_PAUSE = 0x40,
+    PRESS_ESC   = 0x80
+};
+extern uint8_t pressed;
+
+// The buttons that are held now don't count until they've all been let go
+extern void swallow_buttons(void);
+
 extern void init_input_system(void);
 extern void handle_input(void);
 extern bool is_action_pressed(uint8_t player_id, GameAction action);

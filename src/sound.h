@@ -69,4 +69,10 @@ extern void update_chopper_sound(uint16_t velocity_mag);
 
 extern void stop_chopper_sound(void);
 
+extern void sfx_menu_move(void);
+extern void sfx_menu_choose(void);
+
+// Silence, before the game exits
+extern void stop_all_sound(void);
+
 #endif // SOUND_H

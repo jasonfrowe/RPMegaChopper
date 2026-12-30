@@ -4,6 +4,7 @@
 // Bullets
 #define NUM_BULLETS     1
 
+extern bool bullet_active;
 extern void update_bullet(void);
 extern void check_bullet_collisions(void);
 
