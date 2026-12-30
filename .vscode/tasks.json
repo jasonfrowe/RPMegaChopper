@@ -7,7 +7,7 @@
             "command": "cmake",
             "args": [
                 "--preset",
-                "jason-local"
+                "llvm-mos/Release"
             ],
             "problemMatcher": []
         },
@@ -17,7 +17,8 @@
             "command": "cmake",
             "args": [
                 "--build",
-                "build"
+                "--preset",
+                "llvm-mos/Release"
             ],
             "group": {
                 "kind": "build",
@@ -25,6 +26,20 @@
             },
             "problemMatcher": "$gcc",
             "dependsOn": "CMake: configure"
+        },
+        {
+            "label": "RP6502: update tools",
+            "type": "process",
+            "command": "cmake",
+            "args": [
+                "-P",
+                "${workspaceFolder}/tools/rp6502.cmake"
+            ],
+            "presentation": {
+                "reveal": "always",
+                "panel": "dedicated"
+            },
+            "problemMatcher": []
         }
     ]
 }

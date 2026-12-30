@@ -1,4 +1,5 @@
 #include <rp6502.h>
+#include "xram.h"
 #include <stdint.h>
 #include "constants.h"
 #include "player.h"
@@ -9,7 +10,7 @@ void update_homebase(void) {
     const int16_t ROW0_Y = GROUND_Y; 
     
     for (int i = 0; i < NUM_HOMEBASE_SPRITE; i++) {
-        unsigned cfg_addr = HOMEBASE_CONFIG + (i * sizeof(vga_mode4_sprite_t));
+        unsigned cfg_addr = HOMEBASE_CONFIG + (i * sizeof(mode4_sprite_t));
 
         // ---------------------------------------------------
         // 1. CALCULATE LAYOUT
@@ -38,11 +39,11 @@ void update_homebase(void) {
         int16_t screen_x_px    = screen_x_sub >> SUBPIXEL_BITS;
 
         if (screen_x_px > -16 && screen_x_px < 336) {
-            xram0_struct_set(cfg_addr, vga_mode4_sprite_t, x_pos_px, screen_x_px);
-            xram0_struct_set(cfg_addr, vga_mode4_sprite_t, y_pos_px, (ROW0_Y + offset_y_px));
+            xram0_struct_set(cfg_addr, mode4_sprite_t, x_pos_px, screen_x_px);
+            xram0_struct_set(cfg_addr, mode4_sprite_t, y_pos_px, (ROW0_Y + offset_y_px));
         } 
         else {
-            xram0_struct_set(cfg_addr, vga_mode4_sprite_t, y_pos_px, -32);
+            xram0_struct_set(cfg_addr, mode4_sprite_t, y_pos_px, -32);
         }
     }
 }

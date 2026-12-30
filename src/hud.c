@@ -1,4 +1,5 @@
 #include <rp6502.h>
+#include "xram.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
@@ -58,15 +59,15 @@ void clear_sortie_message(void) {
 
 void update_lives_display(void) {
     for (int i = 0; i < LIVES_STARTING; i++) {
-        unsigned cfg = MINICHOPPER_CONFIG + (i * sizeof(vga_mode4_sprite_t));
+        unsigned cfg = MINICHOPPER_CONFIG + (i * sizeof(mode4_sprite_t));
         
         // Only draw sprites for lives we HAVE (excluding current one usually, or including?)
         // Let's show "Spare Lives" (Lives - 1).
         if (i < (lives - 1)) {
-            xram0_struct_set(cfg, vga_mode4_sprite_t, x_pos_px, (8 + (i * 10)));
-            xram0_struct_set(cfg, vga_mode4_sprite_t, y_pos_px, 220); // Bottom of screen
+            xram0_struct_set(cfg, mode4_sprite_t, x_pos_px, (8 + (i * 10)));
+            xram0_struct_set(cfg, mode4_sprite_t, y_pos_px, 220); // Bottom of screen
         } else {
-            xram0_struct_set(cfg, vga_mode4_sprite_t, y_pos_px, -32); // Hide
+            xram0_struct_set(cfg, mode4_sprite_t, y_pos_px, -32); // Hide
         }
     }
 }

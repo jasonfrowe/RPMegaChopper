@@ -1,4 +1,5 @@
 #include <rp6502.h>
+#include "xram.h"
 #include <stdint.h>
 #include <stdbool.h>
 #include <stdlib.h>
@@ -40,11 +41,11 @@ void spawn_small_explosion(int32_t wx, int16_t wy) {
 
 void update_small_explosions(void) {
     for (int i = 0; i < MAX_EXPLOSIONS; i++) {
-        unsigned cfg_addr = SMALL_EXPLOSION_CONFIG + (i * sizeof(vga_mode4_sprite_t));
+        unsigned cfg_addr = SMALL_EXPLOSION_CONFIG + (i * sizeof(mode4_sprite_t));
 
         if (!small_explosions[i].active) {
             // Ensure hidden
-            xram0_struct_set(cfg_addr, vga_mode4_sprite_t, y_pos_px, -8);
+            xram0_struct_set(cfg_addr, mode4_sprite_t, y_pos_px, -8);
             continue;
         }
 
@@ -57,7 +58,7 @@ void update_small_explosions(void) {
             // Animation finished?
             if (small_explosions[i].frame >= SMALL_EXP_FRAMES) {
                 small_explosions[i].active = false;
-                xram0_struct_set(cfg_addr, vga_mode4_sprite_t, y_pos_px, -8);
+                xram0_struct_set(cfg_addr, mode4_sprite_t, y_pos_px, -8);
                 continue;
             }
         }
@@ -68,12 +69,12 @@ void update_small_explosions(void) {
 
         // Visibility Check (8x8 sprite)
         if (screen_px > -8 && screen_px < 328) {
-            xram0_struct_set(cfg_addr, vga_mode4_sprite_t, x_pos_px, screen_px);
-            xram0_struct_set(cfg_addr, vga_mode4_sprite_t, y_pos_px, small_explosions[i].y >> SUBPIXEL_BITS);
-            xram0_struct_set(cfg_addr, vga_mode4_sprite_t, xram_sprite_ptr, get_small_exp_ptr(small_explosions[i].frame));
+            xram0_struct_set(cfg_addr, mode4_sprite_t, x_pos_px, screen_px);
+            xram0_struct_set(cfg_addr, mode4_sprite_t, y_pos_px, small_explosions[i].y >> SUBPIXEL_BITS);
+            xram0_struct_set(cfg_addr, mode4_sprite_t, xram_sprite_ptr, get_small_exp_ptr(small_explosions[i].frame));
         } else {
             // Visible logic is active, but physically off-screen
-            xram0_struct_set(cfg_addr, vga_mode4_sprite_t, y_pos_px, -8);
+            xram0_struct_set(cfg_addr, mode4_sprite_t, y_pos_px, -8);
         }
     }
 }

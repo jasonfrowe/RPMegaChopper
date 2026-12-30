@@ -1,4 +1,5 @@
 #include <rp6502.h>
+#include "xram.h"
 #include <stdint.h>
 #include <stdbool.h>
 #include <stdlib.h>
@@ -32,8 +33,8 @@ void reset_balloon(void) {
     balloon.respawn_timer = 0; // Reset so it spawns when criteria are met
     
     // Hide Sprites
-    xram0_struct_set(BALLOON_BOTTOM_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
-    xram0_struct_set(BALLOON_TOP_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
+    xram0_struct_set(BALLOON_BOTTOM_CONFIG, mode4_sprite_t, y_pos_px, -32);
+    xram0_struct_set(BALLOON_TOP_CONFIG, mode4_sprite_t, y_pos_px, -32);
 }
 
 
@@ -48,8 +49,8 @@ void update_balloon(void) {
             balloon.respawn_timer--;
             
             // HIDE SPRITES while waiting
-            xram0_struct_set(BALLOON_BOTTOM_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
-            xram0_struct_set(BALLOON_TOP_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
+            xram0_struct_set(BALLOON_BOTTOM_CONFIG, mode4_sprite_t, y_pos_px, -32);
+            xram0_struct_set(BALLOON_TOP_CONFIG, mode4_sprite_t, y_pos_px, -32);
             return;
         }
 
@@ -245,18 +246,18 @@ void update_balloon(void) {
     if (screen_px > -16 && screen_px < 336) {
         
         // Draw Bottom
-        xram0_struct_set(BALLOON_BOTTOM_CONFIG, vga_mode4_sprite_t, x_pos_px, screen_px);
-        xram0_struct_set(BALLOON_BOTTOM_CONFIG, vga_mode4_sprite_t, y_pos_px, screen_y);
-        xram0_struct_set(BALLOON_BOTTOM_CONFIG, vga_mode4_sprite_t, xram_sprite_ptr, get_balloon_ptr(balloon.anim_frame, 0));
+        xram0_struct_set(BALLOON_BOTTOM_CONFIG, mode4_sprite_t, x_pos_px, screen_px);
+        xram0_struct_set(BALLOON_BOTTOM_CONFIG, mode4_sprite_t, y_pos_px, screen_y);
+        xram0_struct_set(BALLOON_BOTTOM_CONFIG, mode4_sprite_t, xram_sprite_ptr, get_balloon_ptr(balloon.anim_frame, 0));
 
         // Draw Top (16px higher)
-        xram0_struct_set(BALLOON_TOP_CONFIG, vga_mode4_sprite_t, x_pos_px, screen_px);
-        xram0_struct_set(BALLOON_TOP_CONFIG, vga_mode4_sprite_t, y_pos_px, (screen_y - 16));
-        xram0_struct_set(BALLOON_TOP_CONFIG, vga_mode4_sprite_t, xram_sprite_ptr, get_balloon_ptr(balloon.anim_frame, 1));
+        xram0_struct_set(BALLOON_TOP_CONFIG, mode4_sprite_t, x_pos_px, screen_px);
+        xram0_struct_set(BALLOON_TOP_CONFIG, mode4_sprite_t, y_pos_px, (screen_y - 16));
+        xram0_struct_set(BALLOON_TOP_CONFIG, mode4_sprite_t, xram_sprite_ptr, get_balloon_ptr(balloon.anim_frame, 1));
         
     } else {
         // Offscreen hide
-        xram0_struct_set(BALLOON_BOTTOM_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
-        xram0_struct_set(BALLOON_TOP_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
+        xram0_struct_set(BALLOON_BOTTOM_CONFIG, mode4_sprite_t, y_pos_px, -32);
+        xram0_struct_set(BALLOON_TOP_CONFIG, mode4_sprite_t, y_pos_px, -32);
     }
 }

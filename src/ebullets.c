@@ -1,4 +1,5 @@
 #include <rp6502.h>
+#include "xram.h"
 #include <stdio.h>
 #include <stdint.h>
 #include <stdbool.h>
@@ -51,8 +52,8 @@ void reset_tank_bullets(void) {
     for (int i = 0; i < NEBULLET; i++) {
         tank_bullets[i].active = false;
         
-        unsigned cfg = EBULLET_CONFIG + (i * sizeof(vga_mode4_sprite_t));
-        xram0_struct_set(cfg, vga_mode4_sprite_t, y_pos_px, -32);
+        unsigned cfg = EBULLET_CONFIG + (i * sizeof(mode4_sprite_t));
+        xram0_struct_set(cfg, mode4_sprite_t, y_pos_px, -32);
     }
 }
 
@@ -155,10 +156,10 @@ void update_tank_bullets(void) {
     // 2. PHYSICS & COLLISION
     // =========================================================
     for (int b = 0; b < NEBULLET; b++) {
-        unsigned cfg = EBULLET_CONFIG + (b * sizeof(vga_mode4_sprite_t));
+        unsigned cfg = EBULLET_CONFIG + (b * sizeof(mode4_sprite_t));
 
         if (!tank_bullets[b].active) {
-            xram0_struct_set(cfg, vga_mode4_sprite_t, y_pos_px, -32);
+            xram0_struct_set(cfg, mode4_sprite_t, y_pos_px, -32);
             continue;
         }
 
@@ -179,7 +180,7 @@ void update_tank_bullets(void) {
                     
                     // HIT!
                     tank_bullets[b].active = false;
-                    xram0_struct_set(cfg, vga_mode4_sprite_t, y_pos_px, -32);
+                    xram0_struct_set(cfg, mode4_sprite_t, y_pos_px, -32);
                     
                     kill_player();
                     continue; 
@@ -237,12 +238,12 @@ void update_tank_bullets(void) {
         int16_t screen_px = screen_sub >> SUBPIXEL_BITS;
 
         if (screen_px > -30 && screen_px < 370) {
-            xram0_struct_set(cfg, vga_mode4_sprite_t, x_pos_px, screen_px);
-            xram0_struct_set(cfg, vga_mode4_sprite_t, y_pos_px, tank_bullets[b].y >> SUBPIXEL_BITS);
+            xram0_struct_set(cfg, mode4_sprite_t, x_pos_px, screen_px);
+            xram0_struct_set(cfg, mode4_sprite_t, y_pos_px, tank_bullets[b].y >> SUBPIXEL_BITS);
         } else {
             // Off-screen = Deactivate to save slots
             tank_bullets[b].active = false;
-            xram0_struct_set(cfg, vga_mode4_sprite_t, y_pos_px, -32);
+            xram0_struct_set(cfg, mode4_sprite_t, y_pos_px, -32);
         }
     }
 }

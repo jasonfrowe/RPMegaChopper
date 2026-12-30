@@ -1,4 +1,5 @@
 #include <rp6502.h>
+#include "xram.h"
 #include <stdint.h>
 #include <stdbool.h>
 #include <stdlib.h>
@@ -59,7 +60,7 @@ void check_tank_collision_bomb(void) {
             }
             
             // Hide bomb
-            xram0_struct_set(BOMB_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
+            xram0_struct_set(BOMB_CONFIG, mode4_sprite_t, y_pos_px, -32);
             return; 
         }
     }
@@ -121,7 +122,7 @@ void update_bomb(void) {
             }
             
             // Hide Sprite
-            xram0_struct_set(BOMB_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
+            xram0_struct_set(BOMB_CONFIG, mode4_sprite_t, y_pos_px, -32);
         }
     }
 
@@ -133,10 +134,10 @@ void update_bomb(void) {
         int16_t screen_px = screen_sub >> SUBPIXEL_BITS;
 
         if (screen_px > -8 && screen_px < 328) {
-            xram0_struct_set(BOMB_CONFIG, vga_mode4_sprite_t, x_pos_px, screen_px);
-            xram0_struct_set(BOMB_CONFIG, vga_mode4_sprite_t, y_pos_px, bomb_y >> SUBPIXEL_BITS);
+            xram0_struct_set(BOMB_CONFIG, mode4_sprite_t, x_pos_px, screen_px);
+            xram0_struct_set(BOMB_CONFIG, mode4_sprite_t, y_pos_px, bomb_y >> SUBPIXEL_BITS);
         } else {
-            xram0_struct_set(BOMB_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
+            xram0_struct_set(BOMB_CONFIG, mode4_sprite_t, y_pos_px, -32);
         }
     }
 }

@@ -1,4 +1,5 @@
 #include <rp6502.h>
+#include "xram.h"
 #include <stdio.h>
 #include <stdint.h>
 #include <stdbool.h>
@@ -60,8 +61,8 @@ void reset_tanks(void) {
         
         // Hide all 9 sprites for this tank
         for (int s = 0; s < 9; s++) {
-            unsigned cfg = TANK_CONFIG + ((t * 9 + s) * sizeof(vga_mode4_sprite_t));
-            xram0_struct_set(cfg, vga_mode4_sprite_t, y_pos_px, -32);
+            unsigned cfg = TANK_CONFIG + ((t * 9 + s) * sizeof(mode4_sprite_t));
+            xram0_struct_set(cfg, mode4_sprite_t, y_pos_px, -32);
         }
     }
 }
@@ -214,8 +215,8 @@ void update_tanks(void) {
         if (!tanks[t].active) {
             // Hide sprites
             for(int s=0; s<9; s++) {
-                unsigned cfg = TANK_CONFIG + ((t*9 + s) * sizeof(vga_mode4_sprite_t));
-                xram0_struct_set(cfg, vga_mode4_sprite_t, y_pos_px, -32);
+                unsigned cfg = TANK_CONFIG + ((t*9 + s) * sizeof(mode4_sprite_t));
+                xram0_struct_set(cfg, mode4_sprite_t, y_pos_px, -32);
             }
             continue;
         }
@@ -287,10 +288,10 @@ void update_tanks(void) {
             int16_t base_y_px = tanks[t].y >> SUBPIXEL_BITS;
 
             for (int i = 0; i < 5; i++) {
-                unsigned cfg = TANK_CONFIG + ((t*9 + i) * sizeof(vga_mode4_sprite_t));
-                xram0_struct_set(cfg, vga_mode4_sprite_t, x_pos_px, (screen_px + (i * 8)));
-                xram0_struct_set(cfg, vga_mode4_sprite_t, y_pos_px, base_y_px);
-                xram0_struct_set(cfg, vga_mode4_sprite_t, xram_sprite_ptr, get_tank_tile_ptr(body_start + i));
+                unsigned cfg = TANK_CONFIG + ((t*9 + i) * sizeof(mode4_sprite_t));
+                xram0_struct_set(cfg, mode4_sprite_t, x_pos_px, (screen_px + (i * 8)));
+                xram0_struct_set(cfg, mode4_sprite_t, y_pos_px, base_y_px);
+                xram0_struct_set(cfg, mode4_sprite_t, xram_sprite_ptr, get_tank_tile_ptr(body_start + i));
             }
 
             int turret_start;
@@ -301,16 +302,16 @@ void update_tanks(void) {
             }
 
             for (int i = 0; i < 4; i++) {
-                unsigned cfg = TANK_CONFIG + ((t*9 + (5+i)) * sizeof(vga_mode4_sprite_t));
-                xram0_struct_set(cfg, vga_mode4_sprite_t, x_pos_px, (screen_px + 4 + (i * 8)));
-                xram0_struct_set(cfg, vga_mode4_sprite_t, y_pos_px, (base_y_px - 8));
-                xram0_struct_set(cfg, vga_mode4_sprite_t, xram_sprite_ptr, get_tank_tile_ptr(turret_start + i));
+                unsigned cfg = TANK_CONFIG + ((t*9 + (5+i)) * sizeof(mode4_sprite_t));
+                xram0_struct_set(cfg, mode4_sprite_t, x_pos_px, (screen_px + 4 + (i * 8)));
+                xram0_struct_set(cfg, mode4_sprite_t, y_pos_px, (base_y_px - 8));
+                xram0_struct_set(cfg, mode4_sprite_t, xram_sprite_ptr, get_tank_tile_ptr(turret_start + i));
             }
         } else {
             // Offscreen hide
             for(int s=0; s<9; s++) {
-                unsigned cfg = TANK_CONFIG + ((t*9 + s) * sizeof(vga_mode4_sprite_t));
-                xram0_struct_set(cfg, vga_mode4_sprite_t, y_pos_px, -32);
+                unsigned cfg = TANK_CONFIG + ((t*9 + s) * sizeof(mode4_sprite_t));
+                xram0_struct_set(cfg, mode4_sprite_t, y_pos_px, -32);
             }
         }
     }

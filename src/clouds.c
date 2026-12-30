@@ -1,4 +1,5 @@
 #include <rp6502.h>
+#include "xram.h"
 #include <stdint.h>
 #include <stdbool.h>
 #include "player.h"
@@ -45,8 +46,8 @@ void update_clouds(void) {
         }
 
         // --- WRITE TO HARDWARE ---
-        unsigned cfg_addr = CLOUD_A_CONFIG + (i * sizeof(vga_mode4_sprite_t));
-        xram0_struct_set(cfg_addr, vga_mode4_sprite_t, x_pos_px, cloud_screen_px);
-        xram0_struct_set(cfg_addr, vga_mode4_sprite_t, y_pos_px, cloud_y[i] >> SUBPIXEL_BITS);
+        unsigned cfg_addr = CLOUD_A_CONFIG + (i * sizeof(mode4_sprite_t));
+        xram0_struct_set(cfg_addr, mode4_sprite_t, x_pos_px, cloud_screen_px);
+        xram0_struct_set(cfg_addr, mode4_sprite_t, y_pos_px, cloud_y[i] >> SUBPIXEL_BITS);
     }
 }

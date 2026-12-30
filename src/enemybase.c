@@ -1,4 +1,5 @@
 #include <rp6502.h>
+#include "xram.h"
 #include <stdint.h>
 #include <stdbool.h>
 #include "constants.h"
@@ -51,15 +52,15 @@ void update_enemybase(void) {
             
             // Left Sprite
             unsigned cfg_left = ENEMYBASE_CONFIG;
-            xram0_struct_set(cfg_left, vga_mode4_sprite_t, x_pos_px, screen_px);
-            xram0_struct_set(cfg_left, vga_mode4_sprite_t, y_pos_px, BASE_Y);
-            xram0_struct_set(cfg_left, vga_mode4_sprite_t, xram_sprite_ptr, ptr_left);
+            xram0_struct_set(cfg_left, mode4_sprite_t, x_pos_px, screen_px);
+            xram0_struct_set(cfg_left, mode4_sprite_t, y_pos_px, BASE_Y);
+            xram0_struct_set(cfg_left, mode4_sprite_t, xram_sprite_ptr, ptr_left);
 
             // Right Sprite
-            unsigned cfg_right = ENEMYBASE_CONFIG + sizeof(vga_mode4_sprite_t);
-            xram0_struct_set(cfg_right, vga_mode4_sprite_t, x_pos_px, (screen_px + 32));
-            xram0_struct_set(cfg_right, vga_mode4_sprite_t, y_pos_px, BASE_Y);
-            xram0_struct_set(cfg_right, vga_mode4_sprite_t, xram_sprite_ptr, ptr_right);
+            unsigned cfg_right = ENEMYBASE_CONFIG + sizeof(mode4_sprite_t);
+            xram0_struct_set(cfg_right, mode4_sprite_t, x_pos_px, (screen_px + 32));
+            xram0_struct_set(cfg_right, mode4_sprite_t, y_pos_px, BASE_Y);
+            xram0_struct_set(cfg_right, mode4_sprite_t, xram_sprite_ptr, ptr_right);
 
             visible_base_found = true;
             break;
@@ -67,7 +68,7 @@ void update_enemybase(void) {
     }
 
     if (!visible_base_found) {
-        xram0_struct_set(ENEMYBASE_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
-        xram0_struct_set(ENEMYBASE_CONFIG + sizeof(vga_mode4_sprite_t), vga_mode4_sprite_t, y_pos_px, -32);
+        xram0_struct_set(ENEMYBASE_CONFIG, mode4_sprite_t, y_pos_px, -32);
+        xram0_struct_set(ENEMYBASE_CONFIG + sizeof(mode4_sprite_t), mode4_sprite_t, y_pos_px, -32);
     }
 }

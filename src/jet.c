@@ -1,4 +1,5 @@
 #include <rp6502.h>
+#include "xram.h"
 #include <stdint.h>
 #include <stdbool.h>
 #include <stdlib.h> // for rand()
@@ -36,10 +37,10 @@ void reset_jet(void) {
     timer_loiter_air = 0;
 
     // Hide Sprites (Hardware)
-    xram0_struct_set(JET_LEFT_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
-    xram0_struct_set(JET_RIGHT_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
-    xram0_struct_set(JET_BULLET_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
-    xram0_struct_set(JET_BOMB_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
+    xram0_struct_set(JET_LEFT_CONFIG, mode4_sprite_t, y_pos_px, -32);
+    xram0_struct_set(JET_RIGHT_CONFIG, mode4_sprite_t, y_pos_px, -32);
+    xram0_struct_set(JET_BULLET_CONFIG, mode4_sprite_t, y_pos_px, -32);
+    xram0_struct_set(JET_BOMB_CONFIG, mode4_sprite_t, y_pos_px, -32);
 }
 
 void update_jet(void) {
@@ -128,10 +129,10 @@ void update_jet(void) {
         }
         
         // Hide Sprites if inactive
-        xram0_struct_set(JET_LEFT_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
-        xram0_struct_set(JET_RIGHT_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
-        xram0_struct_set(JET_BULLET_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
-        xram0_struct_set(JET_BOMB_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
+        xram0_struct_set(JET_LEFT_CONFIG, mode4_sprite_t, y_pos_px, -32);
+        xram0_struct_set(JET_RIGHT_CONFIG, mode4_sprite_t, y_pos_px, -32);
+        xram0_struct_set(JET_BULLET_CONFIG, mode4_sprite_t, y_pos_px, -32);
+        xram0_struct_set(JET_BOMB_CONFIG, mode4_sprite_t, y_pos_px, -32);
         return;
     }
 
@@ -277,13 +278,13 @@ void update_jet(void) {
         int idx1 = (jet.direction == 1) ? 2 : 0;
         int idx2 = idx1 + 1;
 
-        xram0_struct_set(JET_LEFT_CONFIG, vga_mode4_sprite_t, x_pos_px, screen_px);
-        xram0_struct_set(JET_LEFT_CONFIG, vga_mode4_sprite_t, y_pos_px, screen_y);
-        xram0_struct_set(JET_LEFT_CONFIG, vga_mode4_sprite_t, xram_sprite_ptr, get_jet_ptr(idx1));
+        xram0_struct_set(JET_LEFT_CONFIG, mode4_sprite_t, x_pos_px, screen_px);
+        xram0_struct_set(JET_LEFT_CONFIG, mode4_sprite_t, y_pos_px, screen_y);
+        xram0_struct_set(JET_LEFT_CONFIG, mode4_sprite_t, xram_sprite_ptr, get_jet_ptr(idx1));
 
-        xram0_struct_set(JET_RIGHT_CONFIG, vga_mode4_sprite_t, x_pos_px, (screen_px + 8));
-        xram0_struct_set(JET_RIGHT_CONFIG, vga_mode4_sprite_t, y_pos_px, screen_y);
-        xram0_struct_set(JET_RIGHT_CONFIG, vga_mode4_sprite_t, xram_sprite_ptr, get_jet_ptr(idx2));
+        xram0_struct_set(JET_RIGHT_CONFIG, mode4_sprite_t, x_pos_px, (screen_px + 8));
+        xram0_struct_set(JET_RIGHT_CONFIG, mode4_sprite_t, y_pos_px, screen_y);
+        xram0_struct_set(JET_RIGHT_CONFIG, mode4_sprite_t, xram_sprite_ptr, get_jet_ptr(idx2));
     }
 
     // Draw Weapon
@@ -292,14 +293,14 @@ void update_jet(void) {
         unsigned other = (jet.weapon_type == WEAPON_BOMB) ? JET_BULLET_CONFIG : JET_BOMB_CONFIG;
         
         int16_t w_px = (jet.w_x - camera_x) >> SUBPIXEL_BITS;
-        xram0_struct_set(w_cfg, vga_mode4_sprite_t, x_pos_px, w_px);
-        xram0_struct_set(w_cfg, vga_mode4_sprite_t, y_pos_px, jet.w_y >> SUBPIXEL_BITS);
+        xram0_struct_set(w_cfg, mode4_sprite_t, x_pos_px, w_px);
+        xram0_struct_set(w_cfg, mode4_sprite_t, y_pos_px, jet.w_y >> SUBPIXEL_BITS);
         
         // Hide the unused weapon config
-        xram0_struct_set(other, vga_mode4_sprite_t, y_pos_px, -32);
+        xram0_struct_set(other, mode4_sprite_t, y_pos_px, -32);
     } else {
-        xram0_struct_set(JET_BOMB_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
-        xram0_struct_set(JET_BULLET_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
+        xram0_struct_set(JET_BOMB_CONFIG, mode4_sprite_t, y_pos_px, -32);
+        xram0_struct_set(JET_BULLET_CONFIG, mode4_sprite_t, y_pos_px, -32);
     }
 }
 

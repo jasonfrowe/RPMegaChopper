@@ -1,4 +1,5 @@
 #include <rp6502.h>
+#include "xram.h"
 #include <stdint.h>
 #include "constants.h"
 #include "player.h"
@@ -11,7 +12,7 @@ void update_landing(void) {
     const int16_t BASE_Y = GROUND_Y + 6; 
 
     for (int i = 0; i < NUM_LANDING_PAD_SPRITE; i++) {
-        unsigned cfg_addr = LANDINGPAD_CONFIG + (i * sizeof(vga_mode4_sprite_t));
+        unsigned cfg_addr = LANDINGPAD_CONFIG + (i * sizeof(mode4_sprite_t));
 
         // ---------------------------------------------------
         // 1. CALCULATE LAYOUT (Horizontal Strip)
@@ -37,12 +38,12 @@ void update_landing(void) {
         // 320 screen width + 16 buffer
         if (screen_x_px > -16 && screen_x_px < 336) {
             // Visible: Draw at correct X and fixed Ground Y
-            xram0_struct_set(cfg_addr, vga_mode4_sprite_t, x_pos_px, screen_x_px);
-            xram0_struct_set(cfg_addr, vga_mode4_sprite_t, y_pos_px, BASE_Y);
+            xram0_struct_set(cfg_addr, mode4_sprite_t, x_pos_px, screen_x_px);
+            xram0_struct_set(cfg_addr, mode4_sprite_t, y_pos_px, BASE_Y);
         } 
         else {
             // Hidden: Move offscreen vertically
-            xram0_struct_set(cfg_addr, vga_mode4_sprite_t, y_pos_px, -32);
+            xram0_struct_set(cfg_addr, mode4_sprite_t, y_pos_px, -32);
         }
     }
 }

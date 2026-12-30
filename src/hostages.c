@@ -1,4 +1,5 @@
 #include <rp6502.h>
+#include "xram.h"
 #include <stdint.h>
 #include <stdbool.h>
 #include <stdlib.h>
@@ -152,7 +153,7 @@ void update_hostages(void) {
     // 3. HOSTAGE LOOP
     // =========================================================
     for (int i = 0; i < NUM_HOSTAGES; i++) {
-        unsigned cfg = HOSTAGE_CONFIG + (i * sizeof(vga_mode4_sprite_t));
+        unsigned cfg = HOSTAGE_CONFIG + (i * sizeof(mode4_sprite_t));
 
         if (hostages[i].state == H_STATE_INACTIVE || 
             hostages[i].state == H_STATE_ON_BOARD || 
@@ -163,7 +164,7 @@ void update_hostages(void) {
         if (hostages[i].state == H_STATE_DYING) {
             hostages_lost_count++;
             hostages[i].state = H_STATE_INACTIVE;
-            xram0_struct_set(cfg, vga_mode4_sprite_t, y_pos_px, -32);
+            xram0_struct_set(cfg, mode4_sprite_t, y_pos_px, -32);
             continue;
         }
 
@@ -213,7 +214,7 @@ void update_hostages(void) {
             if (hostages[i].anim_timer > 120) {
                 hostages_rescued_count++;
                 hostages[i].state = H_STATE_INACTIVE;
-                xram0_struct_set(cfg, vga_mode4_sprite_t, y_pos_px, -32);
+                xram0_struct_set(cfg, mode4_sprite_t, y_pos_px, -32);
                 sfx_hostage_rescue(); 
                 continue;
             }
@@ -240,7 +241,7 @@ void update_hostages(void) {
                     if (is_chopper_landed && dist_to_chopper < (12 << SUBPIXEL_BITS) && player_state == PLAYER_ALIVE) {
                         hostages[i].state = H_STATE_ON_BOARD;
                         hostages_on_board++;
-                        xram0_struct_set(cfg, vga_mode4_sprite_t, y_pos_px, -32);
+                        xram0_struct_set(cfg, mode4_sprite_t, y_pos_px, -32);
                         sfx_hostage_rescue();
                         continue;
                     }
@@ -252,7 +253,7 @@ void update_hostages(void) {
                     } else {
                         hostages_rescued_count++;
                         hostages[i].state = H_STATE_INACTIVE;
-                        xram0_struct_set(cfg, vga_mode4_sprite_t, y_pos_px, -32);
+                        xram0_struct_set(cfg, mode4_sprite_t, y_pos_px, -32);
                         sfx_hostage_rescue(); 
                         continue;
                     }
@@ -303,11 +304,11 @@ void update_hostages(void) {
         int16_t screen_px = screen_sub >> SUBPIXEL_BITS;
 
         if (screen_px > -16 && screen_px < 336) {
-            xram0_struct_set(cfg, vga_mode4_sprite_t, x_pos_px, screen_px);
-            xram0_struct_set(cfg, vga_mode4_sprite_t, y_pos_px, hostages[i].y >> SUBPIXEL_BITS);
-            xram0_struct_set(cfg, vga_mode4_sprite_t, xram_sprite_ptr, get_hostage_ptr(hostages[i].anim_frame));
+            xram0_struct_set(cfg, mode4_sprite_t, x_pos_px, screen_px);
+            xram0_struct_set(cfg, mode4_sprite_t, y_pos_px, hostages[i].y >> SUBPIXEL_BITS);
+            xram0_struct_set(cfg, mode4_sprite_t, xram_sprite_ptr, get_hostage_ptr(hostages[i].anim_frame));
         } else {
-            xram0_struct_set(cfg, vga_mode4_sprite_t, y_pos_px, -32);
+            xram0_struct_set(cfg, mode4_sprite_t, y_pos_px, -32);
         }
     }
 }

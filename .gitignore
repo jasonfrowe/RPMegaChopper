@@ -15,3 +15,5 @@ Sprites
 *.iml
 .idea/
 .venv
+/tools/rp6502-*
+/tools/msbasic-*

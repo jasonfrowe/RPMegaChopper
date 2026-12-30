@@ -1,4 +1,5 @@
 #include <rp6502.h>
+#include "xram.h"
 #include <stdint.h>
 #include <stdbool.h>
 #include "constants.h"
@@ -32,8 +33,8 @@ void trigger_explosion(int32_t x, int16_t y) {
 void update_explosion(void) {
     if (!exp_active) {
         // Hide sprites offscreen
-        xram0_struct_set(EXPLOSION_LEFT_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
-        xram0_struct_set(EXPLOSION_RIGHT_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
+        xram0_struct_set(EXPLOSION_LEFT_CONFIG, mode4_sprite_t, y_pos_px, -32);
+        xram0_struct_set(EXPLOSION_RIGHT_CONFIG, mode4_sprite_t, y_pos_px, -32);
         return;
     }
 
@@ -59,12 +60,12 @@ void update_explosion(void) {
     uint16_t base_ptr = get_explosion_ptr(exp_frame);
 
     // Left Sprite
-    xram0_struct_set(EXPLOSION_LEFT_CONFIG, vga_mode4_sprite_t, x_pos_px, screen_px);
-    xram0_struct_set(EXPLOSION_LEFT_CONFIG, vga_mode4_sprite_t, y_pos_px, exp_y >> SUBPIXEL_BITS);
-    xram0_struct_set(EXPLOSION_LEFT_CONFIG, vga_mode4_sprite_t, xram_sprite_ptr, base_ptr);
+    xram0_struct_set(EXPLOSION_LEFT_CONFIG, mode4_sprite_t, x_pos_px, screen_px);
+    xram0_struct_set(EXPLOSION_LEFT_CONFIG, mode4_sprite_t, y_pos_px, exp_y >> SUBPIXEL_BITS);
+    xram0_struct_set(EXPLOSION_LEFT_CONFIG, mode4_sprite_t, xram_sprite_ptr, base_ptr);
 
     // Right Sprite
-    xram0_struct_set(EXPLOSION_RIGHT_CONFIG, vga_mode4_sprite_t, x_pos_px, (screen_px + 16));
-    xram0_struct_set(EXPLOSION_RIGHT_CONFIG, vga_mode4_sprite_t, y_pos_px, exp_y >> SUBPIXEL_BITS);
-    xram0_struct_set(EXPLOSION_RIGHT_CONFIG, vga_mode4_sprite_t, xram_sprite_ptr, (base_ptr + 512));
+    xram0_struct_set(EXPLOSION_RIGHT_CONFIG, mode4_sprite_t, x_pos_px, (screen_px + 16));
+    xram0_struct_set(EXPLOSION_RIGHT_CONFIG, mode4_sprite_t, y_pos_px, exp_y >> SUBPIXEL_BITS);
+    xram0_struct_set(EXPLOSION_RIGHT_CONFIG, mode4_sprite_t, xram_sprite_ptr, (base_ptr + 512));
 }

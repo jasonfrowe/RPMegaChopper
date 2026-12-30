@@ -1,4 +1,5 @@
 #include <rp6502.h>
+#include "xram.h"
 #include <stdint.h>
 #include <stdbool.h>
 #include "constants.h"
@@ -128,11 +129,11 @@ void update_bullet(void) {
     if (bullet_active) {
         int16_t screen_px = (bullet_world_x - camera_x) >> SUBPIXEL_BITS;
         
-        xram0_struct_set(BULLET_CONFIG, vga_mode4_sprite_t, x_pos_px, screen_px);
-        xram0_struct_set(BULLET_CONFIG, vga_mode4_sprite_t, y_pos_px, bullet_y >> SUBPIXEL_BITS);
+        xram0_struct_set(BULLET_CONFIG, mode4_sprite_t, x_pos_px, screen_px);
+        xram0_struct_set(BULLET_CONFIG, mode4_sprite_t, y_pos_px, bullet_y >> SUBPIXEL_BITS);
     } else {
         // Hide
-        xram0_struct_set(BULLET_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
+        xram0_struct_set(BULLET_CONFIG, mode4_sprite_t, y_pos_px, -32);
     }
 }
 
@@ -160,11 +161,11 @@ void check_bullet_collisions(void) {
                 sfx_explosion_small();
                 
                 bullet_active = false;
-                xram0_struct_set(BULLET_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
+                xram0_struct_set(BULLET_CONFIG, mode4_sprite_t, y_pos_px, -32);
                 
                 // Hide sprites immediately
-                xram0_struct_set(JET_LEFT_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
-                xram0_struct_set(JET_RIGHT_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
+                xram0_struct_set(JET_LEFT_CONFIG, mode4_sprite_t, y_pos_px, -32);
+                xram0_struct_set(JET_RIGHT_CONFIG, mode4_sprite_t, y_pos_px, -32);
                 
                 return;
             }
@@ -194,7 +195,7 @@ void check_bullet_collisions(void) {
                 // --- HIT! ---
                 // Disable Bullet
                 bullet_active = false;
-                xram0_struct_set(BULLET_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
+                xram0_struct_set(BULLET_CONFIG, mode4_sprite_t, y_pos_px, -32);
 
                 // --- TRIGGER FALL ---
                 balloon.is_falling = true;
@@ -262,7 +263,7 @@ void check_bullet_collisions(void) {
                 sfx_explosion_small();
 
                 // Hide bullet sprite immediately
-                xram0_struct_set(BULLET_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
+                xram0_struct_set(BULLET_CONFIG, mode4_sprite_t, y_pos_px, -32);
                 
                 return; // Only hit one thing at a time
             }
@@ -301,7 +302,7 @@ void check_bullet_collisions(void) {
                     
                     // Destroy Bullet
                     bullet_active = false;
-                    xram0_struct_set(BULLET_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
+                    xram0_struct_set(BULLET_CONFIG, mode4_sprite_t, y_pos_px, -32);
                     return;
                 }
             }

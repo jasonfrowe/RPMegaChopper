@@ -1,4 +1,5 @@
 #include <rp6502.h>
+#include "xram.h"
 #include <stdint.h>
 #include "constants.h"
 #include "player.h"
@@ -48,14 +49,14 @@ void update_flags(void) {
     // Check Visibility
     if (screen_x_px > -16 && screen_x_px < 336) {
         // Update Position
-        xram0_struct_set(FLAGS_CONFIG, vga_mode4_sprite_t, x_pos_px, screen_x_px);
-        xram0_struct_set(FLAGS_CONFIG, vga_mode4_sprite_t, y_pos_px, FLAG_Y);
+        xram0_struct_set(FLAGS_CONFIG, mode4_sprite_t, x_pos_px, screen_x_px);
+        xram0_struct_set(FLAGS_CONFIG, mode4_sprite_t, y_pos_px, FLAG_Y);
         
         // Update Animation Frame
-        xram0_struct_set(FLAGS_CONFIG, vga_mode4_sprite_t, xram_sprite_ptr, current_sprite_ptr);
+        xram0_struct_set(FLAGS_CONFIG, mode4_sprite_t, xram_sprite_ptr, current_sprite_ptr);
     } 
     else {
         // Hide
-        xram0_struct_set(FLAGS_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
+        xram0_struct_set(FLAGS_CONFIG, mode4_sprite_t, y_pos_px, -32);
     }
 }

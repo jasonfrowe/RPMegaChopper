@@ -1,4 +1,5 @@
 #include <rp6502.h>
+#include "xram.h"
 #include <stdio.h>
 #include <stdint.h>
 #include <stdbool.h>
@@ -64,8 +65,8 @@ extern bool is_demo_mode;
 void update_chopper_animation(uint8_t frame)
 {
     // Update the chopper sprite to the specified frame
-    xram0_struct_set(CHOPPER_LEFT_CONFIG, vga_mode4_sprite_t, xram_sprite_ptr, get_chopper_sprite_ptr(frame, 0));
-    xram0_struct_set(CHOPPER_RIGHT_CONFIG, vga_mode4_sprite_t, xram_sprite_ptr, get_chopper_sprite_ptr(frame, 1));
+    xram0_struct_set(CHOPPER_LEFT_CONFIG, mode4_sprite_t, xram_sprite_ptr, get_chopper_sprite_ptr(frame, 0));
+    xram0_struct_set(CHOPPER_RIGHT_CONFIG, mode4_sprite_t, xram_sprite_ptr, get_chopper_sprite_ptr(frame, 1));
 }
 
 extern uint8_t anim_timer;
@@ -77,7 +78,7 @@ void respawn_player(void) {
     player_state = PLAYER_ALIVE;
 
     // Ensure Effects are hidden
-    xram0_struct_set(BOOM_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
+    xram0_struct_set(BOOM_CONFIG, mode4_sprite_t, y_pos_px, -32);
     
     // Reset Position (Home Base)
     chopper_world_x = (int32_t)CHOPPER_START_POS << SUBPIXEL_BITS;
@@ -368,11 +369,11 @@ void update_chopper_state(void) {
         // 4. Boom Animation (Flash Effect)
         // if (death_timer == 5) {
         //     // Switch to Boom Frame 1
-        //     xram0_struct_set(BOOM_CONFIG, vga_mode4_sprite_t, xram_sprite_ptr, (uint16_t)(BOOM_DATA + 512));
+        //     xram0_struct_set(BOOM_CONFIG, mode4_sprite_t, xram_sprite_ptr, (uint16_t)(BOOM_DATA + 512));
         // }
         // else if (death_timer == 10) {
         //     // Hide Boom
-        //     xram0_struct_set(BOOM_CONFIG, vga_mode4_sprite_t, y_pos_px, -32);
+        //     xram0_struct_set(BOOM_CONFIG, mode4_sprite_t, y_pos_px, -32);
         // }
 
         // 5. Ground Impact
@@ -436,15 +437,15 @@ void update_chopper_state(void) {
     uint16_t ptr_offset = final_frame_idx * 1024; 
 
     // Left Half
-    xram0_struct_set(CHOPPER_LEFT_CONFIG, vga_mode4_sprite_t, xram_sprite_ptr, (uint16_t)(CHOPPER_DATA + ptr_offset));
-    xram0_struct_set(CHOPPER_LEFT_CONFIG, vga_mode4_sprite_t, x_pos_px, hardware_xl);
-    xram0_struct_set(CHOPPER_LEFT_CONFIG, vga_mode4_sprite_t, y_pos_px, hardware_y);
+    xram0_struct_set(CHOPPER_LEFT_CONFIG, mode4_sprite_t, xram_sprite_ptr, (uint16_t)(CHOPPER_DATA + ptr_offset));
+    xram0_struct_set(CHOPPER_LEFT_CONFIG, mode4_sprite_t, x_pos_px, hardware_xl);
+    xram0_struct_set(CHOPPER_LEFT_CONFIG, mode4_sprite_t, y_pos_px, hardware_y);
 
     // Right Half
-    xram0_struct_set(CHOPPER_RIGHT_CONFIG, vga_mode4_sprite_t, xram_sprite_ptr, (uint16_t)(CHOPPER_DATA + ptr_offset + 512));
-    xram0_struct_set(CHOPPER_RIGHT_CONFIG, vga_mode4_sprite_t, x_pos_px, hardware_xr);
-    xram0_struct_set(CHOPPER_RIGHT_CONFIG, vga_mode4_sprite_t, y_pos_px, hardware_y);
+    xram0_struct_set(CHOPPER_RIGHT_CONFIG, mode4_sprite_t, xram_sprite_ptr, (uint16_t)(CHOPPER_DATA + ptr_offset + 512));
+    xram0_struct_set(CHOPPER_RIGHT_CONFIG, mode4_sprite_t, x_pos_px, hardware_xr);
+    xram0_struct_set(CHOPPER_RIGHT_CONFIG, mode4_sprite_t, y_pos_px, hardware_y);
 
     // Scroll
-    xram0_struct_set(GROUND_CONFIG, vga_mode2_config_t, x_pos_px, -((camera_x/2) >> SUBPIXEL_BITS));
+    xram0_struct_set(GROUND_CONFIG, mode2_config_t, x_pos_px, -((camera_x/2) >> SUBPIXEL_BITS));
 }
