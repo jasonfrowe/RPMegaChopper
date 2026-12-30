@@ -1,7 +1,14 @@
 # 🚁 **RPMegaChopper** 🚁
 ### *Rescue the Hostages. Blast Tanks. Unleash Retro Fury on the RP6502 Picocomputer!*
 
-![RPMegaChopper Gameplay GIF](images/gameplay.gif)
+<!-- rp6502
+preset: llvm-mos/Release
+publish: RPMegaChopper.zip
+frames: 120
+-->
+[![RPMegaChopper Gameplay GIF](images/gameplay.gif)](https://jasonfrowe.github.io/RPMegaChopper/RPMegaChopper/)
+
+▶ **[Play it in your browser](https://jasonfrowe.github.io/RPMegaChopper/RPMegaChopper/)**
 
 **RPMegaChopper** is a high-octane homage to Dan Gorlin's legendary *Choplifter* – rebuilt from the rotors up for the badass [RP6502 Picocomputer](https://picocomputer.github.io/).
 
