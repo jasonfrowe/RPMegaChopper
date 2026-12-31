@@ -48,9 +48,9 @@ Command your chopper through scrolling deserts and hostile airspace. Your missio
 | **Fly**    | Stick or D-pad    | Arrows         |
 | **Fire**   | A – **bullets** when facing the side, **bombs** when facing the screen | Space |
 | **Rotate** | X – left, forward (hover), right | C |
-| **Pause**  | Start             | Enter or Esc   |
+| **Pause**  | Start             | Enter, P or Esc |
 
-The menus work with either: up and down, then Fire or Start. **Pause** has *Resume*, *End mission* and *Quit game*; the title screen has *Quit* too.
+The menus work with either: up and down, then Fire or Start. B or Esc goes back. **Pause** has *Resume* and *Title screen*; the title screen has *Quit*.
 
 The line at the top of the screen is the radar: your chopper, home (green) and the four camps. Red is locked, yellow has hostages waiting, and dim is empty.
 

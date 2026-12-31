@@ -9,7 +9,7 @@ typedef enum {
     MENU_NOTHING,
     MENU_START,
     MENU_RESUME,
-    MENU_END_MISSION,
+    MENU_TITLE,
     MENU_QUIT,
     MENU_DONE
 } MenuAnswer;

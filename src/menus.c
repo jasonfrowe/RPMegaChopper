@@ -157,7 +157,7 @@ void show_title(void) {
 
 MenuAnswer title_menu(void) {
     uint8_t before = chosen;
-    if ((pressed & PRESS_ESC) && chosen != TITLE_QUIT) choose(&title, TITLE_QUIT);
+    if ((pressed & (PRESS_ESC | PRESS_BACK)) && chosen != TITLE_QUIT) choose(&title, TITLE_QUIT);
     bool wanted = run_menu(&title);
     if (chosen != before) {
         if (chosen == TITLE_CONTROLS) draw_controls();
@@ -176,8 +176,8 @@ void hide_title(void) {
 // PAUSE
 // ============================================================================
 
-static const char *const pause_lines[] = {"RESUME", "END MISSION", "QUIT GAME"};
-static const Menu pause = {11, 10, 18, 3, pause_lines};
+static const char *const pause_lines[] = {"RESUME", "TITLE SCREEN"};
+static const Menu pause = {11, 11, 18, 2, pause_lines};
 
 void show_pause(void) {
     draw_panel(11, 8, 18, 8, "PAUSED", COL_YELLOW);
@@ -185,8 +185,9 @@ void show_pause(void) {
 }
 
 MenuAnswer pause_menu(void) {
-    static const MenuAnswer answers[] = {MENU_RESUME, MENU_END_MISSION, MENU_QUIT};
-    if (pressed & (PRESS_ESC | PRESS_BACK)) return MENU_RESUME;
+    static const MenuAnswer answers[] = {MENU_RESUME, MENU_TITLE};
+    // Start goes on, whatever is chosen. (Enter is Start too, but here it chooses)
+    if ((pressed & (PRESS_ESC | PRESS_BACK | PRESS_PAUSE)) && !(pressed & PRESS_FIRE)) return MENU_RESUME;
     return run_menu(&pause) ? answers[chosen] : MENU_NOTHING;
 }
 

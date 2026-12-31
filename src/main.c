@@ -667,8 +667,7 @@ static void title_frame(void) {
 static void pause_frame(void) {
     switch (pause_menu()) {
         case MENU_RESUME: resume(); break;
-        case MENU_END_MISSION: enter_title(); break;
-        case MENU_QUIT: quit(); break;
+        case MENU_TITLE: enter_title(); break;
         default: break;
     }
 }
