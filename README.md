@@ -50,7 +50,7 @@ Command your chopper through scrolling deserts and hostile airspace. Your missio
 | **Rotate** | X – left, forward (hover), right | C |
 | **Pause**  | Start             | Enter, P or Esc |
 
-The menus work with either: up and down, then Fire or Start. B or Esc goes back. **Pause** has *Resume* and *Title screen*; the title screen has *Quit*.
+The menus work with either: up and down, then Fire or Start. B or Esc goes back. **Pause** has *Resume* and *Title screen*; the title screen has *Quit* if a launcher, such as the [Arcade](https://github.com/jasonfrowe/RP6502_Arcade), started the game.
 
 The line at the top of the screen is the radar: your chopper, home (green) and the four camps. Red is locked, yellow has hostages waiting, and dim is empty.
 
